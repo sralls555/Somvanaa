@@ -478,6 +478,69 @@
     color: var(--forest);
     margin-bottom: 12px;
   }
+
+  /* LANGUAGE TOGGLE BAR */
+  .lang-bar {
+    background: var(--forest-mid);
+    padding: 10px 60px;
+    display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+    border-bottom: 1px solid rgba(200,134,10,0.15);
+  }
+  .lang-bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(247,240,227,0.4);
+  }
+  .lang-toggle {
+    display: flex;
+    border: 1px solid rgba(200,134,10,0.3);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .lang-btn {
+    padding: 5px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border: none; cursor: pointer;
+    background: transparent;
+    color: rgba(247,240,227,0.45);
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--amber);
+    color: var(--forest);
+    font-weight: 500;
+  }
+  .lang-btn:not(.active):hover { color: var(--amber-light); }
+
+  /* CREDIT FOOTER */
+  .credit-bar {
+    background: #0E1A12;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    border-top: 1px solid rgba(200,134,10,0.1);
+  }
+  .credit-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(247,240,227,0.3);
+    text-transform: uppercase;
+  }
+  .credit-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--amber);
+    letter-spacing: 1px;
+  }
+  .credit-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: rgba(200,134,10,0.3);
+  }
 </style>
 </head>
 <body>
@@ -522,6 +585,15 @@
   <a href="#s10">Jharkhand Sales</a>
   <a href="#s11">Wine Expert GTM</a>
   <a href="#s12">Global Players</a>
+</div>
+
+<!-- LANG TOGGLE -->
+<div class="lang-bar">
+  <span class="lang-bar-label">भाषा / Language</span>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+    <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+  </div>
 </div>
 
 <!-- SECTION 1: LEGAL -->
@@ -1354,14 +1426,235 @@
 <!-- FOOTER -->
 <footer>
   <div>
-    <strong>Mahua Wine Business Roadmap — Jharkhand</strong><br>
-    Prepared as a comprehensive go-to-market strategic guide · 2025
+    <strong id="ft-title">Mahua Wine Business Roadmap — Jharkhand</strong><br>
+    <span id="ft-sub">Prepared as a comprehensive go-to-market strategic guide · 2025</span>
   </div>
   <div style="text-align:right;">
-    <strong>Next Step:</strong> Hire an excise lawyer + commission your DPR<br>
-    Every day of delay = one day closer to a competitor entering your space
+    <strong id="ft-next">Next Step:</strong> <span id="ft-action">Hire an excise lawyer + commission your DPR</span><br>
+    <span id="ft-urgency">Every day of delay = one day closer to a competitor entering your space</span>
   </div>
 </footer>
+
+<!-- CREDIT -->
+<div class="credit-bar">
+  <span class="credit-line" id="credit-by">Created by</span>
+  <div class="credit-dot"></div>
+  <span class="credit-name">Rahul</span>
+  <div class="credit-dot"></div>
+  <span class="credit-line" id="credit-year">© 2025 · All Rights Reserved</span>
+</div>
+
+<script>
+const translations = {
+  en: {
+    'page-title': 'Mahua Wine Business Roadmap — Jharkhand',
+    'hero-tag': '// Master Business Roadmap · 2025–2030',
+    'hero-h1': 'Mahua Wine &<br><em>Spirit Manufacturing</em><br>Jharkhand',
+    'hero-sub': 'A complete go-to-market plan for building a premium, scalable, and culturally rooted mahua wine business from the ground up — covering law, production, supply chain, capital, branding, marketing, and global expansion.',
+    'meta-1-label': 'Target Market', 'meta-1-val': 'India + Export',
+    'meta-2-label': 'Capital Range', 'meta-2-val': '₹6 – 12 Cr',
+    'meta-3-label': 'Timeline to Launch', 'meta-3-val': '12 – 18 Months',
+    'meta-4-label': 'Opportunity', 'meta-4-val': 'Blue Ocean',
+    'toc-label': 'Jump to:',
+    'toc-1':'Legal','toc-2':'Production','toc-3':'Supply Chain','toc-4':'Capital',
+    'toc-5':'Business Plan','toc-6':'Marketing','toc-7':'Experts',
+    'toc-8':'Sustainability','toc-9':'Brand Positioning','toc-10':'Jharkhand Sales',
+    'toc-11':'Wine Expert GTM','toc-12':'Global Players',
+    's1-tag':'Foundation','s1-title':'Legal Compliance &<br>Licensing Framework',
+    's1-warn-title':'⚠ Critical Warning',
+    's1-warn':'Mahua still carries colonial-era "country liquor" classification under Jharkhand excise law. Operating without proper licenses can result in criminal prosecution. Hire a Jharkhand-based excise lawyer before spending a single rupee on setup.',
+    's1-h3a':'Business Entity Registration',
+    's1-p1':'Register as a <strong>Private Limited Company</strong> (recommended for fundraising, investors, and scaling). File with MCA (Ministry of Corporate Affairs) at mca.gov.in. Also get: PAN, GSTIN (food & beverage category), trademark for your brand name, and a current account with a nationalized bank.',
+    's1-h3b':'Core Licenses Required (Jharkhand)',
+    's1-h3c':'Key Jharkhand-Specific Rules',
+    's1-tip-title':'💡 Expert Tip',
+    's1-tip':'Apply for Environmental Clearance on Day 1 — it\'s the longest-lead item (6–8 months). All other licenses can be pursued in parallel. Missing this single step causes the most startup delays in distillery projects across India.',
+    's2-tag':'The Craft','s2-title':'Mahua Wine Production Process<br>— Commercial Scale',
+    's2-p1':'<strong>The mahua flower</strong> (Madhuca longifolia) contains 40–70% natural sugars in dry weight — one of the highest of any flower on Earth. This is what makes it the perfect fermentation substrate. The commercial process differs significantly from traditional village brewing.',
+    's3-tag':'Operations','s3-title':'Stabilizing the Supply Chain',
+    's3-warn-title':'⚠ Biggest Operational Risk',
+    's3-warn':'The mahua harvest window is only 15–20 days per year (March–April). If your supply chain fails during this window, your entire year\'s production is at risk. Build supply chain redundancy BEFORE you build your plant.',
+    's4-tag':'Finance','s4-title':'Capital Required &<br>Funding Sources',
+    's4-total-label':'Recommended Target Capital (Mid-Scale Launch)',
+    's5-tag':'Strategy','s5-title':'Business Plan &<br>Phase-by-Phase Roadmap',
+    's6-tag':'Growth','s6-title':'Marketing Strategy —<br>Digital + On-Ground',
+    's6-tip-title':'🎯 Core Marketing Philosophy',
+    's6-tip':'You are not marketing alcohol. You are marketing a 5,000-year-old Indian story. Every marketing touchpoint — digital or physical — must make the consumer feel they are choosing India\'s own heritage over imported spirits. This is your unfair advantage.',
+    's7-tag':'Team','s7-title':'Subject Matter Experts<br>You Must Hire or Consult',
+    's8-tag':'Future-Proofing','s8-title':'Sustainability Plan',
+    's8-p':'A sustainability plan is not just an ethical obligation — in the premium beverage world of 2025, it is a <strong>commercial necessity</strong>. ESG-conscious investors, international buyers, and urban millennial consumers demand it. Build it into your DNA from Day 1.',
+    's8-tip-title':'💡 Sustainability as Revenue',
+    's8-tip':'Sustainability is not a cost centre — it is a revenue driver. Premium international buyers pay 20–30% more for verified sustainable products. Impact investors fund it. Media covers it. Build sustainability into your cost model from Day 1, not as an afterthought.',
+    's9-tag':'Identity','s9-title':'Brand Positioning —<br>The Right Approach',
+    's9-warn-title':'❌ What NOT to Do',
+    's9-warn':'Do NOT position as "local herbal country liquor." That\'s the path to low margins, no export potential, and zero premium. The entire global craft spirits revolution — feni, mezcal, baijiu, sake — shows the opposite direction. Heritage + premium = winning formula.',
+    's9-tip-title':'🎯 Launch with 1 SKU. Master it. Then expand.',
+    's9-tip':'Launch with only the Mahua Classic Wine or the White Spirit — not all four at once. A focused launch builds category understanding and conserves capital. Add SKUs once you have distribution and brand awareness established.',
+    's10-tag':'First Market','s10-title':'How to Sell in Jharkhand First —<br>Your Home Game Plan',
+    's10-p':'All alcohol retail in Jharkhand flows through <strong>JSBCL (Jharkhand State Beverages Corporation Ltd.)</strong> for state-run outlets, and licensed private retail chains in select districts. You cannot bypass this system. Understanding it and working within it is your first priority.',
+    's11-tag':'Expert Perspective','s11-title':'From a Wine Industry Expert:<br>Your Complete GTM Playbook',
+    's11-tip-title':'🍷 As a Stabilized Wine Industry Expert — Here is My Honest Assessment',
+    's11-tip':'Having studied how wine categories are built globally — from Champagne to Prosecco to Australian Shiraz to Japanese sake — here is what I would tell you: you have a category-defining opportunity, but also a category-creation burden. No one is doing this at scale yet. That\'s your moment.',
+    's12-tag':'Benchmarks','s12-title':'Existing Players &<br>Reference Brands Worldwide',
+    'ft-title':'Mahua Wine Business Roadmap — Jharkhand',
+    'ft-sub':'Prepared as a comprehensive go-to-market strategic guide · 2025',
+    'ft-next':'Next Step:','ft-action':'Hire an excise lawyer + commission your DPR',
+    'ft-urgency':'Every day of delay = one day closer to a competitor entering your space',
+    'credit-by':'Created by','credit-year':'© 2025 · All Rights Reserved',
+  },
+  hi: {
+    'page-title': 'महुआ वाइन व्यापार रोडमैप — झारखंड',
+    'hero-tag': '// मास्टर बिज़नेस रोडमैप · 2025–2030',
+    'hero-h1': 'महुआ वाइन &<br><em>स्पिरिट उत्पादन</em><br>झारखंड',
+    'hero-sub': 'एक संपूर्ण गो-टू-मार्केट योजना — एक प्रीमियम, टिकाऊ और सांस्कृतिक रूप से जुड़ा महुआ वाइन व्यवसाय शून्य से खड़ा करने के लिए। कानून, उत्पादन, आपूर्ति श्रृंखला, पूंजी, ब्रांडिंग, मार्केटिंग और वैश्विक विस्तार सब कुछ शामिल है।',
+    'meta-1-label': 'लक्षित बाज़ार', 'meta-1-val': 'भारत + निर्यात',
+    'meta-2-label': 'पूंजी की आवश्यकता', 'meta-2-val': '₹6 – 12 करोड़',
+    'meta-3-label': 'लॉन्च की समय-सीमा', 'meta-3-val': '12 – 18 महीने',
+    'meta-4-label': 'अवसर', 'meta-4-val': 'ब्लू ओशन',
+    'toc-label': 'जाएं:',
+    'toc-1':'कानूनी','toc-2':'उत्पादन','toc-3':'आपूर्ति श्रृंखला','toc-4':'पूंजी',
+    'toc-5':'व्यवसाय योजना','toc-6':'मार्केटिंग','toc-7':'विशेषज्ञ',
+    'toc-8':'स्थिरता','toc-9':'ब्रांड स्थिति','toc-10':'झारखंड बिक्री',
+    'toc-11':'वाइन विशेषज्ञ GTM','toc-12':'वैश्विक खिलाड़ी',
+    's1-tag':'आधार','s1-title':'कानूनी अनुपालन &<br>लाइसेंसिंग ढांचा',
+    's1-warn-title':'⚠ महत्वपूर्ण चेतावनी',
+    's1-warn':'महुआ को झारखंड उत्पाद कानून के तहत अभी भी औपनिवेशिक युग की "देशी शराब" श्रेणी में रखा गया है। उचित लाइसेंस के बिना संचालन पर आपराधिक अभियोजन हो सकता है। सेटअप पर एक पैसा खर्च करने से पहले झारखंड का उत्पाद वकील नियुक्त करें।',
+    's1-h3a':'व्यवसाय इकाई पंजीकरण',
+    's1-p1':'<strong>प्राइवेट लिमिटेड कंपनी</strong> के रूप में पंजीकरण करें (निवेश और स्केलिंग के लिए सर्वोत्तम)। mca.gov.in पर MCA के साथ फाइल करें। साथ ही प्राप्त करें: PAN, GSTIN, ट्रेडमार्क और राष्ट्रीयकृत बैंक में चालू खाता।',
+    's1-h3b':'झारखंड में आवश्यक मुख्य लाइसेंस',
+    's1-h3c':'झारखंड-विशिष्ट मुख्य नियम',
+    's1-tip-title':'💡 विशेषज्ञ सुझाव',
+    's1-tip':'पर्यावरण मंज़ूरी के लिए पहले दिन से आवेदन करें — यह सबसे अधिक समय लेने वाली प्रक्रिया है (6–8 महीने)। बाकी सभी लाइसेंस समानांतर में प्राप्त किए जा सकते हैं। यह एकल कदम न उठाने से भारत में डिस्टिलरी परियोजनाओं में सबसे अधिक देरी होती है।',
+    's2-tag':'शिल्प','s2-title':'महुआ वाइन उत्पादन प्रक्रिया<br>— व्यावसायिक स्तर',
+    's2-p1':'<strong>महुआ का फूल</strong> (Madhuca longifolia) शुष्क भार में 40–70% प्राकृतिक शर्करा रखता है — किसी भी फूल में सबसे अधिक। यही इसे किण्वन के लिए आदर्श सामग्री बनाता है। व्यावसायिक प्रक्रिया पारंपरिक गांव की शराब बनाने से काफी अलग है।',
+    's3-tag':'संचालन','s3-title':'आपूर्ति श्रृंखला को स्थिर करना',
+    's3-warn-title':'⚠ सबसे बड़ा परिचालन जोखिम',
+    's3-warn':'महुआ की फसल का मौसम केवल 15–20 दिन (मार्च–अप्रैल) का होता है। यदि इस दौरान आपकी आपूर्ति श्रृंखला विफल होती है, तो पूरे साल का उत्पादन खतरे में पड़ जाएगा। कारखाना बनाने से पहले आपूर्ति श्रृंखला में अतिरिक्त व्यवस्था करें।',
+    's4-tag':'वित्त','s4-title':'आवश्यक पूंजी &<br>वित्त पोषण के स्रोत',
+    's4-total-label':'अनुशंसित लक्ष्य पूंजी (मध्यम-स्तरीय लॉन्च)',
+    's5-tag':'रणनीति','s5-title':'व्यवसाय योजना &<br>चरण-दर-चरण रोडमैप',
+    's6-tag':'विकास','s6-title':'मार्केटिंग रणनीति —<br>डिजिटल + ज़मीनी',
+    's6-tip-title':'🎯 मुख्य मार्केटिंग दर्शन',
+    's6-tip':'आप शराब की मार्केटिंग नहीं कर रहे। आप 5,000 साल पुरानी भारतीय कहानी की मार्केटिंग कर रहे हैं। हर मार्केटिंग स्पर्शबिंदु — डिजिटल या भौतिक — उपभोक्ता को यह महसूस कराना चाहिए कि वे आयातित स्पिरिट की जगह भारत की अपनी विरासत चुन रहे हैं।',
+    's7-tag':'टीम','s7-title':'विषय विशेषज्ञ<br>जिन्हें आपको नियुक्त करना होगा',
+    's8-tag':'भविष्य-सुरक्षा','s8-title':'स्थिरता योजना',
+    's8-p':'स्थिरता योजना केवल नैतिक दायित्व नहीं है — 2025 के प्रीमियम पेय संसार में यह एक <strong>व्यावसायिक आवश्यकता</strong> है। ESG-जागरूक निवेशक, अंतर्राष्ट्रीय खरीदार और शहरी मिलेनियल उपभोक्ता इसकी मांग करते हैं।',
+    's8-tip-title':'💡 स्थिरता एक राजस्व स्रोत के रूप में',
+    's8-tip':'स्थिरता लागत केंद्र नहीं — यह राजस्व चालक है। अंतर्राष्ट्रीय प्रीमियम खरीदार सत्यापित टिकाऊ उत्पादों के लिए 20–30% अधिक भुगतान करते हैं। इसे पहले दिन से अपनी लागत संरचना में शामिल करें।',
+    's9-tag':'पहचान','s9-title':'ब्रांड स्थिति —<br>सही दृष्टिकोण',
+    's9-warn-title':'❌ क्या नहीं करना चाहिए',
+    's9-warn':'"स्थानीय हर्बल देशी शराब" के रूप में स्थिति निर्धारित न करें। यह कम मार्जिन, कोई निर्यात संभावना नहीं और शून्य प्रीमियम की राह है। विरासत + प्रीमियम = विजयी सूत्र।',
+    's9-tip-title':'🎯 1 SKU से शुरू करें। उसमें महारत हासिल करें। फिर विस्तार करें।',
+    's9-tip':'केवल महुआ क्लासिक वाइन या व्हाइट स्पिरिट के साथ लॉन्च करें — एक साथ चारों नहीं। एक केंद्रित लॉन्च श्रेणी की समझ बनाता है और पूंजी बचाता है।',
+    's10-tag':'पहला बाज़ार','s10-title':'पहले झारखंड में कैसे बेचें —<br>आपकी होम गेम प्लान',
+    's10-p':'झारखंड में सभी शराब खुदरा बिक्री <strong>JSBCL (झारखंड राज्य पेय निगम लिमिटेड)</strong> के माध्यम से होती है। इस प्रणाली को समझना और इसके भीतर काम करना आपकी पहली प्राथमिकता है।',
+    's11-tag':'विशेषज्ञ दृष्टिकोण','s11-title':'एक वाइन उद्योग विशेषज्ञ से:<br>आपकी संपूर्ण GTM योजना',
+    's11-tip-title':'🍷 एक अनुभवी वाइन विशेषज्ञ के रूप में — मेरा ईमानदार मूल्यांकन',
+    's11-tip':'चैम्पेन से प्रोसेको, ऑस्ट्रेलियाई शिराज से जापानी साके तक — वाइन श्रेणियों को वैश्विक स्तर पर कैसे बनाया जाता है, यह अध्ययन करने के बाद मैं आपसे यह कहूंगा: आपके पास एक श्रेणी-परिभाषित करने का अवसर है। अभी तक कोई भी इसे पैमाने पर नहीं कर रहा। यही आपका क्षण है।',
+    's12-tag':'बेंचमार्क','s12-title':'मौजूदा खिलाड़ी &<br>विश्वव्यापी संदर्भ ब्रांड',
+    'ft-title':'महुआ वाइन व्यापार रोडमैप — झारखंड',
+    'ft-sub':'एक व्यापक गो-टू-मार्केट रणनीतिक मार्गदर्शिका के रूप में तैयार · 2025',
+    'ft-next':'अगला कदम:','ft-action':'उत्पाद वकील नियुक्त करें + DPR तैयार करवाएं',
+    'ft-urgency':'हर दिन की देरी = प्रतिस्पर्धी के आपके बाज़ार में घुसने का एक और मौका',
+    'credit-by':'निर्मित by','credit-year':'© 2025 · सर्वाधिकार सुरक्षित',
+  }
+};
+
+const elementMap = {
+  'page-title': { sel: 'title', prop: 'innerHTML' },
+  'hero-tag': { sel: '.hero-tag', prop: 'innerHTML' },
+  'hero-h1': { sel: '.hero h1', prop: 'innerHTML' },
+  'hero-sub': { sel: '.hero-sub', prop: 'innerHTML' },
+  'meta-1-label': { sel: '.meta-item:nth-child(1) .meta-label', prop: 'innerHTML' },
+  'meta-1-val':   { sel: '.meta-item:nth-child(1) .meta-value', prop: 'innerHTML' },
+  'meta-2-label': { sel: '.meta-item:nth-child(2) .meta-label', prop: 'innerHTML' },
+  'meta-2-val':   { sel: '.meta-item:nth-child(2) .meta-value', prop: 'innerHTML' },
+  'meta-3-label': { sel: '.meta-item:nth-child(3) .meta-label', prop: 'innerHTML' },
+  'meta-3-val':   { sel: '.meta-item:nth-child(3) .meta-value', prop: 'innerHTML' },
+  'meta-4-label': { sel: '.meta-item:nth-child(4) .meta-label', prop: 'innerHTML' },
+  'meta-4-val':   { sel: '.meta-item:nth-child(4) .meta-value', prop: 'innerHTML' },
+  'toc-label': { sel: '.toc-label', prop: 'innerHTML' },
+  'toc-1':  { sel: '.toc a:nth-child(2)',  prop: 'innerHTML' },
+  'toc-2':  { sel: '.toc a:nth-child(3)',  prop: 'innerHTML' },
+  'toc-3':  { sel: '.toc a:nth-child(4)',  prop: 'innerHTML' },
+  'toc-4':  { sel: '.toc a:nth-child(5)',  prop: 'innerHTML' },
+  'toc-5':  { sel: '.toc a:nth-child(6)',  prop: 'innerHTML' },
+  'toc-6':  { sel: '.toc a:nth-child(7)',  prop: 'innerHTML' },
+  'toc-7':  { sel: '.toc a:nth-child(8)',  prop: 'innerHTML' },
+  'toc-8':  { sel: '.toc a:nth-child(9)',  prop: 'innerHTML' },
+  'toc-9':  { sel: '.toc a:nth-child(10)', prop: 'innerHTML' },
+  'toc-10': { sel: '.toc a:nth-child(11)', prop: 'innerHTML' },
+  'toc-11': { sel: '.toc a:nth-child(12)', prop: 'innerHTML' },
+  'toc-12': { sel: '.toc a:nth-child(13)', prop: 'innerHTML' },
+  's1-tag':   { sel: '#s1 .section-tag', prop: 'innerHTML' },
+  's1-title': { sel: '#s1 .section-title', prop: 'innerHTML' },
+  's1-warn-title': { sel: '#s1 .callout-warn .callout-title', prop: 'innerHTML' },
+  's1-warn':       { sel: '#s1 .callout-warn p', prop: 'innerHTML' },
+  's1-h3a': { sel: '#s1 h3:nth-of-type(1)', prop: 'innerHTML' },
+  's1-p1':  { sel: '#s1 p:nth-of-type(1)',  prop: 'innerHTML' },
+  's1-h3b': { sel: '#s1 h3:nth-of-type(2)', prop: 'innerHTML' },
+  's1-h3c': { sel: '#s1 h3:nth-of-type(3)', prop: 'innerHTML' },
+  's1-tip-title': { sel: '#s1 .callout:not(.callout-warn) .callout-title', prop: 'innerHTML' },
+  's1-tip':       { sel: '#s1 .callout:not(.callout-warn) p', prop: 'innerHTML' },
+  's2-tag':   { sel: '#s2 .section-tag', prop: 'innerHTML' },
+  's2-title': { sel: '#s2 .section-title', prop: 'innerHTML' },
+  's2-p1':    { sel: '#s2 > p:first-of-type', prop: 'innerHTML' },
+  's3-tag':   { sel: '#s3 .section-tag', prop: 'innerHTML' },
+  's3-title': { sel: '#s3 .section-title', prop: 'innerHTML' },
+  's3-warn-title': { sel: '#s3 .callout-warn .callout-title', prop: 'innerHTML' },
+  's3-warn':       { sel: '#s3 .callout-warn p', prop: 'innerHTML' },
+  's4-tag':         { sel: '#s4 .section-tag', prop: 'innerHTML' },
+  's4-title':       { sel: '#s4 .section-title', prop: 'innerHTML' },
+  's4-total-label': { sel: '#s4 .capital-label', prop: 'innerHTML' },
+  's5-tag':   { sel: '#s5 .section-tag', prop: 'innerHTML' },
+  's5-title': { sel: '#s5 .section-title', prop: 'innerHTML' },
+  's6-tag':       { sel: '#s6 .section-tag', prop: 'innerHTML' },
+  's6-title':     { sel: '#s6 .section-title', prop: 'innerHTML' },
+  's6-tip-title': { sel: '#s6 .callout .callout-title', prop: 'innerHTML' },
+  's6-tip':       { sel: '#s6 .callout p', prop: 'innerHTML' },
+  's7-tag':   { sel: '#s7 .section-tag', prop: 'innerHTML' },
+  's7-title': { sel: '#s7 .section-title', prop: 'innerHTML' },
+  's8-tag':       { sel: '#s8 .section-tag', prop: 'innerHTML' },
+  's8-title':     { sel: '#s8 .section-title', prop: 'innerHTML' },
+  's8-p':         { sel: '#s8 > p:first-of-type', prop: 'innerHTML' },
+  's8-tip-title': { sel: '#s8 .callout .callout-title', prop: 'innerHTML' },
+  's8-tip':       { sel: '#s8 .callout p', prop: 'innerHTML' },
+  's9-tag':       { sel: '#s9 .section-tag', prop: 'innerHTML' },
+  's9-title':     { sel: '#s9 .section-title', prop: 'innerHTML' },
+  's9-warn-title':{ sel: '#s9 .callout-warn .callout-title', prop: 'innerHTML' },
+  's9-warn':      { sel: '#s9 .callout-warn p', prop: 'innerHTML' },
+  's9-tip-title': { sel: '#s9 .callout:not(.callout-warn) .callout-title', prop: 'innerHTML' },
+  's9-tip':       { sel: '#s9 .callout:not(.callout-warn) p', prop: 'innerHTML' },
+  's10-tag':   { sel: '#s10 .section-tag', prop: 'innerHTML' },
+  's10-title': { sel: '#s10 .section-title', prop: 'innerHTML' },
+  's10-p':     { sel: '#s10 > p:first-of-type', prop: 'innerHTML' },
+  's11-tag':       { sel: '#s11 .section-tag', prop: 'innerHTML' },
+  's11-title':     { sel: '#s11 .section-title', prop: 'innerHTML' },
+  's11-tip-title': { sel: '#s11 .callout .callout-title', prop: 'innerHTML' },
+  's11-tip':       { sel: '#s11 .callout p', prop: 'innerHTML' },
+  's12-tag':   { sel: '#s12 .section-tag', prop: 'innerHTML' },
+  's12-title': { sel: '#s12 .section-title', prop: 'innerHTML' },
+  'ft-title':   { sel: '#ft-title', prop: 'innerHTML' },
+  'ft-sub':     { sel: '#ft-sub',   prop: 'innerHTML' },
+  'ft-next':    { sel: '#ft-next',  prop: 'innerHTML' },
+  'ft-action':  { sel: '#ft-action',prop: 'innerHTML' },
+  'ft-urgency': { sel: '#ft-urgency',prop:'innerHTML' },
+  'credit-by':  { sel: '#credit-by', prop: 'innerHTML' },
+  'credit-year':{ sel: '#credit-year',prop:'innerHTML' },
+};
+
+function setLang(lang) {
+  const t = translations[lang];
+  for (const [key, cfg] of Object.entries(elementMap)) {
+    if (!t[key]) continue;
+    const el = document.querySelector(cfg.sel);
+    if (el) el[cfg.prop] = t[key];
+  }
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+  document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+}
+</script>
 
 </body>
 </html>
